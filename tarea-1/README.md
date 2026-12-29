@@ -6,38 +6,26 @@
 - Ayudante: Catalina Gajardo
 - Estudiante: Arianne Peña
 
-Compilación y ejecución
---------------------------------------------
+[Enunciado de la tarea](docs/enunciado.pdf)
 
-Para compilar todos los archivos y tests:
+## Compilación y pruebas
 
-    make
+Con GNU Make y un compilador compatible con C++17, ejecuta desde la raíz del repositorio
 
-Para compilar y correr todos los tests automáticamente:
+```sh
+cd tarea-1
+make
+make test
+```
 
-    make run_all
+También puedes usar `make run_all` para compilar y ejecutar las tres suites. Para probar solo los polígonos, ejecuta `make poligono_tests` y luego `./build/poligono_tests`. El comando `make clean` elimina los ejecutables de `build/`.
 
-Para limpiar los archivos compilados:
+## Implementación
 
-    make clean
+| Clase | Operaciones | Pruebas |
+| --- | --- | --- |
+| [Punto](include/punto.hpp) | Coordenadas en tres dimensiones | [Puntos](tests/punto_tests.cpp) |
+| [Vector](include/vector.hpp) | Operaciones vectoriales y magnitud | [Vectores](tests/vector_tests.cpp) |
+| [Poligono](include/poligono.hpp) | Área, perímetro y orientación | [Polígonos](tests/poligono_tests.cpp) |
 
-Estructura del proyecto
---------------------------------------------
-
-- punto.hpp           : Clase Punto<T> con coordenadas x, y, z
-- punto_tests.cpp     : Tests de Punto<T>
-
-- vector.hpp          : Clase Vector<T> con operaciones geométricas
-- vector_tests.cpp    : Tests de Vector<T>
-
-- poligono.hpp        : Clase Poligono<T> con área, perímetro y orientación
-- poligono_tests.cpp  : Tests de Poligono<T>
-
-- makefile            : Reglas para compilar y correr los tests
-
-Comentarios adicionales
---------------------------------------------
-
-- Se usa la fórmula del área orientada (shoelace) para detectar orientación.
-- Se respetan los tipos template (T) excepto cuando es necesario usar double (por ejemplo, magnitud o perímetro).
-- Los tests usan assert y cubren los métodos solicitados.
+Las clases usan plantillas para representar coordenadas de distintos tipos. El signo del área orientada permite determinar el sentido de recorrido de los vértices.
