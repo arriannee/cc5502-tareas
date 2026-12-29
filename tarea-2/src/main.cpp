@@ -2,7 +2,7 @@
 #include <fstream>
 #include <chrono>
 #include "generator_strategies.hpp"
-#include "random_generator.cpp"
+#include "random_generator.hpp"
 #include "convex_mixture_generator.hpp"
 #include "convex_hull_strategies.hpp"
 

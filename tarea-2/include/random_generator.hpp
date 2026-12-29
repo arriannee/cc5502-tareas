@@ -1,3 +1,4 @@
+#pragma once
 #include "generator_strategies.hpp"
 #include <random>
 

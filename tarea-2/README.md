@@ -11,8 +11,8 @@ Descripción
 Este proyecto implementa algoritmos de geometría computacional enfocados en el cálculo de convex hull utilizando dos diferentes estrategias (Gift Wrapping y Graham Scan).
 
 <div align="center">
-  <img src="gift.gif" width="45%" alt="Gift Wrapping" />
-  <img src="graham.gif" width="45%" alt="Graham Scan" />
+  <img src="docs/gift.gif" width="45%" alt="Gift Wrapping" />
+  <img src="docs/graham.gif" width="45%" alt="Graham Scan" />
 </div>
 
 <div align="center">
