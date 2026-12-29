@@ -7,3 +7,7 @@ build/
 *.gcda
 *.gcno
 *.dSYM/
+
+.ipynb_checkpoints/
+/tarea-2/puntos.txt
+/tarea-2/resultados.csv
