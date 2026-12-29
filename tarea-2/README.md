@@ -1,95 +1,52 @@
-# Tarea 2 y 3: Cerradura Convexa
+# Cerradura convexa con Gift Wrapping y Graham Scan
 
-- Curso: CC5502 Geometría Computacional
-- Profesora: Nancy Hitschfeld-Kahler
-- Auxiliar: Gustavo Medel
-- Ayudante: Catalina Gajardo
-- Estudiante: Arianne Peña
+Tareas 2 y 3 de **CC5502 · Geometría Computacional** — Arianne Peña
 
-Descripción
---------------------------------------------
-Este proyecto implementa algoritmos de geometría computacional enfocados en el cálculo de convex hull utilizando dos diferentes estrategias (Gift Wrapping y Graham Scan).
+Ambos algoritmos reciben una nube de puntos y calculan el polígono convexo mínimo que los contiene. Comparten una interfaz que permite comparar sus resultados y medir sus tiempos de ejecución con distintas distribuciones de puntos.
 
-<div align="center">
-  <img src="docs/gift.gif" width="45%" alt="Gift Wrapping" />
-  <img src="docs/graham.gif" width="45%" alt="Graham Scan" />
-</div>
+| Gift Wrapping | Graham Scan |
+| :---: | :---: |
+| ![Construcción con Gift Wrapping](docs/gift.gif) | ![Construcción con Graham Scan](docs/graham.gif) |
 
-<div align="center">
-  <strong>Gift Wrapping Algorithm</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Graham Scan Algorithm</strong>
-</div>
+[Enunciado](docs/enunciado.pdf) · [Gráficos](analysis/graficar.ipynb) · [Mediciones originales](analysis/resultados.csv)
 
-Compilación y ejecución
---------------------------------------------
+## Compilar y probar
 
-Para compilar todo:
+Desde el directorio `tarea-2/`, con GNU Make y un compilador compatible con C++17, ejecuta
 
-    make all
-    make generar_puntos
+```sh
+make all
+make test
+```
 
-Para generar datos de prueba (puntos):
+Las pruebas cubren puntos, vectores y polígonos. También comparan las cerraduras obtenidas por ambos algoritmos, admitiendo cambios de vértice inicial y de sentido de recorrido.
 
-    make run_generar_puntos
+## Visualizaciones opcionales
 
-Para ejecutar tests:
+Instala SFML 2 y ejecuta uno de estos comandos en un entorno gráfico.
 
-    make run_all
-    make run_convex_hull_test
+```sh
+make run_visualizacion_gift
+make run_visualizacion_graham
+```
 
-Para limpiar los archivos compilados:
+La primera ejecución copia los puntos de `examples/puntos.txt` si aún no hay datos en `build/`. Usa `make run_generar_puntos` para sustituir la copia por 30 puntos aleatorios.
 
-    make clean
+## Experimentos
 
-Además, se trató de hacer una visualización de ambos algoritmos que se pueden ejecutar con:
+`make run_experimento` mide ambos algoritmos con los generadores aleatorio y mixto. El experimento procesa hasta diez millones de puntos por conjunto y puede tardar mucho. Cada ejecución sobrescribe `build/resultados.csv`.
 
-    make run_visualizacion_gift
-    make run_visualizacion_graham
+Abre el cuaderno desde `analysis/` con Jupyter, pandas, Matplotlib y seaborn. Por defecto lee las mediciones originales. Para analizar una ejecución nueva, cambia la ruta de lectura a `../build/resultados.csv`.
 
-Es necesario tener instalado SMFL para esto último:
+**Guarda los resultados que quieras conservar antes de ejecutar `make clean`**, que elimina todo el directorio `build/`.
 
-    sudo apt-get install libsfml-dev
+## Código
 
-Estructura del proyecto
---------------------------------------------
+- `include/` contiene los tipos geométricos, las interfaces y los generadores.
+- `src/` contiene los algoritmos y los programas de generación y medición.
+- `tests/` reúne las cuatro suites de pruebas.
+- `visualizations/` contiene las dos aplicaciones de SFML.
 
-**Clases Base:**
-- punto.hpp                    : Clase Punto<T> con coordenadas x, y, z
-- punto_tests.cpp              : Tests de Punto<T>
+## Equipo docente
 
-- vector.hpp                   : Clase Vector<T> con operaciones geométricas
-- vector_tests.cpp             : Tests de Vector<T>
-
-- poligono.hpp                 : Clase Poligono<T> con área, perímetro y orientación
-- poligono_tests.cpp           : Tests de Poligono<T>
-
-**Algoritmos Convex Hull:**
-- convex_hull_strategies.hpp   : Interfaz Strategy para algoritmos de convex hull
-- gift_wrapping.cpp            : Implementación algoritmo Gift WrappingC
-- graham_scan.cpp              : Implementación algoritmo Graham Scan
-- convex_hull_test.cpp         : Tests para algoritmos de convex hull
-
-**Visualización:**
-- visualizacion_gift.cpp       : Visualización algoritmo Gift Wrapping
-- visualizacion_graham.cpp     : Visualización algoritmo Graham Scan
-
-**Utilidades:**
-- generar_puntos.cpp           : Generador de puntos aleatorios para testing
-- random_generator.cpp         : Generador de números aleatorios
-- utils.cpp                    : Funciones auxiliares y utilidades generales
-- graficar.ipynb               : Notebook para producir gráficos
-
-**Documentación:**
-- README.md                    : Documentación principal del proyecto
-- enunciado.pdf                : Enunciado original de la tarea
-- resultados.txt               : Resultados de experimentos y análisis
-
-**Configuración:**
-- makefile                     : Reglas para compilar y correr los tests
-
-Comentarios adicionales
---------------------------------------------
-
-- La tarea utiliza el patrón Strategy para permitir intercambiar algoritmos de convex hull.
-- Los tests usan assert y cubren los métodos solicitados.
-- Se tiene en cuenta que los algoritmos están en CW, por ahora no supe como visualizarlos en CCW.
-- Pido perdón si entregué esta versión, está todo desordenado!
+Profesora Nancy Hitschfeld-Kahler · Auxiliar Gustavo Medel · Ayudante Catalina Gajardo
