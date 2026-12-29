@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -50,6 +51,7 @@ void test_case(const std::vector<Punto<double>>& puntos, const std::string& nomb
             std::cout << "yay! " << nombre << ": sin cerradura convexa (esperado)\n";
         } else {
             std::cout << "cuek " << nombre << ": debería ser vacío\n";
+            std::exit(EXIT_FAILURE);
         }
         return;
     }
@@ -63,6 +65,7 @@ void test_case(const std::vector<Punto<double>>& puntos, const std::string& nomb
         std::cout << "\n Gift:   ";
         for (const auto& p : hull2.get_vertices()) std::cout << p << " ";
         std::cout << "\n";
+        std::exit(EXIT_FAILURE);
     }
 }
 
